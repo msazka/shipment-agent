@@ -1,0 +1,16 @@
+# Copy this file to application.yaml (ignored by git) and fill in your values.
+spring:
+  application:
+    name: shipment-agent
+  ai:
+    google:
+      genai:
+        api-key: ${GOOGLE_API_KEY}   # set this env variable, or paste your key in application.yaml only
+        chat:
+          model: gemini-3.5-flash-lite
+    mcp:
+      client:
+        streamable-http:
+          connections:
+            shipment:
+              url: http://localhost:8080   # shipment MCP server
